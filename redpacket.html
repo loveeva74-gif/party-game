@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#780c24">
+  <title>好運紅包大作戰</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #450a1a;
+      color: #fff3da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, #b52b35 0%, transparent 52%),
+        radial-gradient(ellipse at 100% 80%, #87132b 0%, transparent 45%),
+        #450a1a;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #fff3a8; outline-offset: 4px; }
+    .page { width: min(100% - 32px, 760px); margin: auto; padding: 38px 0 64px; }
+    .hero { text-align: center; }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 15px;
+      border: 1px solid #f4c77680;
+      border-radius: 999px;
+      color: #ffe2a0;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+    h1 { margin: 15px 0 8px; color: #ffe3a3; font-size: clamp(2.3rem, 8vw, 4.2rem); line-height: 1.15; letter-spacing: .04em; text-shadow: 0 4px 0 #65121e; }
+    .subtitle { margin: 0; color: #ffddc6; line-height: 1.7; }
+    .card {
+      margin-top: 28px;
+      padding: clamp(20px, 5vw, 36px);
+      border: 1px solid #f8cb7c80;
+      border-radius: 26px;
+      background: linear-gradient(150deg, #8e182eec, #690f24f2);
+      box-shadow: 0 20px 60px #24000b66, inset 0 1px #ffffff20;
+    }
+    .name-label { display: block; margin-bottom: 10px; font-size: .95rem; font-weight: 800; color: #ffe0aa; }
+    .name-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #f3c47782;
+      border-radius: 13px;
+      background: #fff8e9;
+      color: #58101e;
+      font-size: 1rem;
+    }
+    .name-input::placeholder { color: #a37c75; }
+    .name-help { min-height: 1.4em; margin: 8px 0 0; color: #ffd3bd; font-size: .82rem; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 26px 0 16px; }
+    .section-heading h2 { margin: 0; color: #ffe4ad; font-size: 1.25rem; }
+    .section-heading p { margin: 4px 0 0; color: #efb9a9; font-size: .82rem; }
+    .counter { flex-shrink: 0; color: #ffe0a2; font-size: .85rem; font-weight: 800; }
+    .packets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(9px, 2.5vw, 18px); }
+    .packet {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid #ffcf82;
+      border-radius: 10px 10px 14px 14px;
+      background: linear-gradient(145deg, #f05144, #bb1427 65%, #941126);
+      box-shadow: 0 5px 0 #5c0b1c, 0 9px 16px #35000c55;
+      transition: transform .18s, filter .18s;
+    }
+    .packet::before {
+      content: "";
+      position: absolute;
+      top: -48%;
+      left: -12%;
+      width: 124%;
+      height: 83%;
+      border: 1px solid #ffd28299;
+      border-radius: 0 0 50% 50%;
+      background: #ee493b;
+      box-shadow: 0 3px 8px #69071644;
+    }
+    .packet:hover { transform: translateY(-5px) rotate(-2deg); filter: brightness(1.1); }
+    .packet:active { transform: translateY(2px); }
+    .seal {
+      position: absolute;
+      top: 28%;
+      left: 50%;
+      display: grid;
+      width: 42%;
+      aspect-ratio: 1;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 2px solid #ffe3a1;
+      border-radius: 50%;
+      background: #f9c76d;
+      color: #9c1927;
+      font-family: serif;
+      font-size: clamp(1.2rem, 4vw, 2.2rem);
+      font-weight: 900;
+      box-shadow: 0 2px 6px #6b091d66;
+    }
+    .packet-small { position: absolute; bottom: 10%; left: 0; width: 100%; color: #ffe2a1; font-size: clamp(.55rem, 2vw, .75rem); font-weight: 800; letter-spacing: .15em; }
+    .prize-zone { margin-top: 28px; padding-top: 20px; border-top: 1px solid #ffda9d40; text-align: center; }
+    .prize-zone h2 { margin: 0; color: #ffe3a3; font-size: 1.1rem; }
+    .prize-zone p { margin: 6px 0 0; color: #f2bcb0; font-size: .82rem; }
+    .escape-area { position: relative; height: 116px; margin-top: 10px; overflow: hidden; }
+    .prize-button, .action {
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(#ffe49b, #f1b84e);
+      color: #741528;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #bd7d2c;
+    }
+    .prize-button { position: absolute; top: 35px; left: 50%; min-width: 150px; padding: 13px 20px; transform: translateX(-50%); touch-action: manipulation; }
+    .prize-button.moved { transform: none; }
+    .footnote { margin: 22px 0 0; color: #eab9a7; text-align: center; font-size: .78rem; line-height: 1.7; }
+    dialog {
+      width: min(100% - 32px, 460px);
+      max-height: calc(100% - 32px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid #f8d187;
+      border-radius: 26px;
+      background: #84172d;
+      color: #fff4dc;
+      text-align: center;
+      box-shadow: 0 25px 80px #1a000a99;
+    }
+    dialog::backdrop { background: #22000bd9; }
+    .dialog-content { position: relative; z-index: 1; padding: 38px 24px; }
+    .dialog-icon { font-size: 3.2rem; }
+    .dialog-kicker { margin: 12px 0 8px; color: #ffd99c; font-weight: 800; }
+    .dialog-title { margin: 0; color: #ffe39d; font-size: clamp(1.6rem, 6vw, 2.5rem); line-height: 1.35; }
+    .dialog-result { margin: 16px 0 24px; color: #fff2de; font-size: 1.15rem; font-weight: 800; line-height: 1.6; overflow-wrap: anywhere; }
+    .action { min-width: 170px; padding: 13px 25px; }
+    .action:active { transform: translateY(3px); box-shadow: 0 1px 0 #bd7d2c; }
+    .fireworks { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .spark {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color);
+      box-shadow: 0 0 8px var(--color);
+      animation: burst 1.8s ease-out infinite;
+      animation-delay: var(--delay);
+    }
+    @keyframes burst {
+      0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+      12% { opacity: 1; }
+      75%, 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.5); }
+    }
+    @media (max-width: 380px) {
+      .page { width: min(100% - 24px, 760px); padding-top: 26px; }
+      .card { padding: 18px; }
+      .packets { gap: 8px; }
+      .packet-small { letter-spacing: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <span class="eyebrow">新年限定・歡樂無價</span>
+      <h1>好運紅包大作戰</h1>
+      <p class="subtitle">新年手氣大考驗！<br>選一個順眼的紅包，看看好運有沒有找上你。</p>
+    </header>
+
+    <section class="card" aria-label="抽紅包遊戲">
+      <label class="name-label" for="friend-name">今天的幸運兒是誰？</label>
+      <input class="name-input" id="friend-name" type="text" maxlength="30" placeholder="輸入朋友的名字" autocomplete="off">
+      <p class="name-help" id="name-help" aria-live="polite">先寫上名字，再挑一個紅包吧！</p>
+
+      <div class="section-heading">
+        <div>
+          <h2>挑一個紅包</h2>
+          <p>憑直覺選，說不定會有驚喜！</p>
+        </div>
+        <span class="counter" id="counter" aria-live="polite">已抽 0 / 5 次</span>
+      </div>
+      <div class="packets" id="packets"></div>
+
+      <div class="prize-zone">
+        <h2>✨ 傳說中的大獎 ✨</h2>
+        <p>有本事就抓住它！</p>
+        <div class="escape-area" id="escape-area">
+          <button class="prize-button" id="prize-button" type="button">🧧 點我拿大獎</button>
+        </div>
+      </div>
+      <p class="footnote">純屬歡樂惡搞，獎項都是玩笑話。<br>好運與笑聲，人人有份！</p>
+    </section>
+  </main>
+
+  <dialog id="result-dialog" aria-labelledby="dialog-title">
+    <div class="fireworks" id="fireworks" aria-hidden="true"></div>
+    <div class="dialog-content">
+      <div class="dialog-icon" id="dialog-icon" aria-hidden="true">🧧</div>
+      <p class="dialog-kicker" id="dialog-kicker"></p>
+      <h2 class="dialog-title" id="dialog-title"></h2>
+      <p class="dialog-result" id="dialog-result"></p>
+      <button class="action" id="dialog-action" type="button"></button>
+    </div>
+  </dialog>
+
+  <script>
+    const packets = document.getElementById('packets');
+    const nameInput = document.getElementById('friend-name');
+    const nameHelp = document.getElementById('name-help');
+    const counter = document.getElementById('counter');
+    const prizeButton = document.getElementById('prize-button');
+    const escapeArea = document.getElementById('escape-area');
+    const dialog = document.getElementById('result-dialog');
+    const dialogIcon = document.getElementById('dialog-icon');
+    const dialogKicker = document.getElementById('dialog-kicker');
+    const dialogTitle = document.getElementById('dialog-title');
+    const dialogResult = document.getElementById('dialog-result');
+    const dialogAction = document.getElementById('dialog-action');
+    const fireworks = document.getElementById('fireworks');
+    const results = [
+      '恭喜獲得 0 元！',
+      '請抽獎人請客一杯飲料！',
+      '再抽一次（但還是一樣）！',
+      '獲得全場最熱烈的掌聲！',
+      '恭喜解鎖新年專屬好運一整年！',
+      '獲得一個大大的空氣擁抱！',
+      '下次一定中，這次先笑一個！',
+      '獲得幫大家說吉祥話的機會！'
+    ];
+    let draws = 0;
+    let escapes = 0;
+    let previousResult = -1;
+
+    for (let i = 0; i < 12; i++) {
+      const packet = document.createElement('button');
+      packet.type = 'button';
+      packet.className = 'packet';
+      packet.setAttribute('aria-label', `抽第 ${i + 1} 個紅包`);
+      packet.innerHTML = '<span class="seal" aria-hidden="true">福</span><span class="packet-small" aria-hidden="true">好運到</span>';
+      packet.addEventListener('click', draw);
+      packets.appendChild(packet);
+    }
+
+    function movePrize() {
+      const maxX = Math.max(0, escapeArea.clientWidth - prizeButton.offsetWidth);
+      const maxY = Math.max(0, escapeArea.clientHeight - prizeButton.offsetHeight);
+      const currentX = prizeButton.offsetLeft;
+      const currentY = prizeButton.offsetTop;
+      let x = Math.random() * maxX;
+      let y = Math.random() * maxY;
+      if (Math.abs(x - currentX) < maxX / 3) x = currentX < maxX / 2 ? maxX : 0;
+      if (Math.abs(y - currentY) < maxY / 3) y = currentY < maxY / 2 ? maxY : 0;
+      prizeButton.classList.add('moved');
+      prizeButton.style.left = `${x}px`;
+      prizeButton.style.top = `${y}px`;
+      escapes++;
+    }
+
+    prizeButton.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && escapes % 5 !== 4) movePrize();
+    });
+    prizeButton.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' && escapes % 5 !== 4) {
+        event.preventDefault();
+        movePrize();
+      }
+    });
+    prizeButton.addEventListener('click', () => {
+      escapes++;
+      draw();
+    });
+
+    function makeFireworks() {
+      fireworks.replaceChildren();
+      const colors = ['#ffe08a', '#ff7275', '#ffffff', '#ffb8d5', '#ffbd55'];
+      for (let burst = 0; burst < 6; burst++) {
+        const left = 10 + Math.random() * 80;
+        const top = 10 + Math.random() * 80;
+        for (let i = 0; i < 12; i++) {
+          const spark = document.createElement('span');
+          const angle = i * Math.PI * 2 / 12;
+          const distance = 45 + Math.random() * 45;
+          spark.className = 'spark';
+          spark.style.left = `${left}%`;
+          spark.style.top = `${top}%`;
+          spark.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+          spark.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
+          spark.style.setProperty('--color', colors[burst % colors.length]);
+          spark.style.setProperty('--delay', `${burst * .25}s`);
+          fireworks.appendChild(spark);
+        }
+      }
+    }
+
+    function draw() {
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameHelp.textContent = '請先輸入朋友的名字，才能抽紅包喔！';
+        nameInput.focus();
+        return;
+      }
+      nameHelp.textContent = '先寫上名字，再挑一個紅包吧！';
+      draws++;
+      counter.textContent = `已抽 ${draws} / 5 次`;
+      let resultIndex = Math.floor(Math.random() * results.length);
+      if (resultIndex === previousResult) resultIndex = (resultIndex + 1) % results.length;
+      previousResult = resultIndex;
+      const finale = draws === 5;
+      dialogIcon.textContent = finale ? '🎉' : '🧧';
+      dialogKicker.textContent = finale ? `${name}，第五次的結果是……` : `${name} 的紅包打開了！`;
+      dialogTitle.textContent = finale ? '被騙了吧！新年快樂' : '恭喜你抽到了';
+      dialogResult.textContent = results[resultIndex];
+      dialogAction.textContent = finale ? '再玩一次' : '繼續抽紅包';
+      if (finale) makeFireworks();
+      else fireworks.replaceChildren();
+      dialog.showModal();
+    }
+
+    dialogAction.addEventListener('click', () => {
+      if (draws === 5) {
+        draws = 0;
+        escapes = 0;
+        previousResult = -1;
+        counter.textContent = '已抽 0 / 5 次';
+        fireworks.replaceChildren();
+      }
+      dialog.close();
+    });
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      dialogAction.click();
+    });
+  </script>
+</body>
+</html>
