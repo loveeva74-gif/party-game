@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111b2b">
   <title>2027 跨年派對｜一起玩到新的一年</title>
+  <link rel="icon" href="data:,">
   <style>
     :root{color-scheme:dark;--bg:#111b2b;--panel:#1b2939;--cream:#fff8e9;--muted:#aeb8bf;--yellow:#f6cb73;--coral:#f28773;--mint:#a9d8bd}
     *{box-sizing:border-box}
@@ -19,6 +20,8 @@
     .brand{font-size:13px;font-weight:900;letter-spacing:.13em}
     .brand span{color:var(--yellow);font-size:18px;margin-right:8px}
     .top-note{color:#b4bec5;font-size:12px;letter-spacing:.08em}
+    .top-controls,.modal-tools{display:flex;align-items:center;gap:10px}
+    .sound-toggle{min-width:76px;min-height:44px;padding:8px 10px;border:1px solid #ffffff50;border-radius:10px;background:#344555;color:var(--cream);font-size:13px;font-weight:800;white-space:nowrap}
     .hero{position:relative;text-align:center;padding:80px 0 57px;overflow:hidden}
     .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:.2em}
     .eyebrow:before,.eyebrow:after{content:"";width:22px;height:1px;background:var(--yellow);opacity:.7}
@@ -75,8 +78,8 @@
     input::placeholder{color:#84929a}
     .field-row .btn{flex:none}
     .chips{display:flex;flex-wrap:wrap;gap:7px;min-height:35px;margin:12px 0}
-    .chip{display:inline-flex;align-items:center;gap:7px;background:#344555;border-radius:100px;padding:5px 10px 5px 12px;font-size:13px}
-    .chip button{border:0;background:none;color:#dce4e4;font-size:17px;line-height:1;padding:2px}
+    .chip{display:inline-flex;align-items:center;background:#344555;border-radius:100px;padding-left:14px;font-size:13px}
+    .chip button{display:grid;place-items:center;min-width:44px;min-height:44px;border:0;background:none;color:#dce4e4;font-size:20px;line-height:1}
     .wheel-area{position:relative;width:min(230px,70vw);aspect-ratio:1;margin:18px auto}
     .pointer{position:absolute;z-index:2;left:50%;top:-9px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid var(--cream);filter:drop-shadow(0 2px 2px #0005)}
     .wheel{position:absolute;inset:0;border:6px solid #f9edd4;border-radius:50%;background:#738998;transition:transform 3s cubic-bezier(.15,.7,.15,1);overflow:hidden}
@@ -98,16 +101,33 @@
     .game-message{min-height:24px;margin:12px 0 0;color:var(--yellow);font-size:14px;text-align:center}
     .bomb-art{font-size:72px;line-height:1.3}
     .bomb-exploded{animation:bomb-burst .6s ease-out}
+    #pass-bomb.bomb-ended{background:#a41426}
+    #pass-bomb.bomb-ended .display-box{background:#6b101c;border-color:#ffffff55}
+    #pass-bomb.bomb-ended .display-label{color:#fff;font-size:18px;font-weight:900}
+    #pass-bomb.bomb-ended .intro{color:#fff}
     @keyframes bomb-burst{0%{transform:scale(.5) rotate(-15deg)}50%{transform:scale(1.35) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
     #fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
     #modal-fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
     @media(max-width:700px){
       .wrap{width:min(100% - 32px,520px)}.topbar{height:64px}.top-note{font-size:10px}
       .hero{padding:57px 0 43px}.hero p{font-size:13px}.spark.one{left:5%;top:60px}.spark.two{right:4%;top:115px}
-      .games{grid-template-columns:repeat(2,1fr);gap:10px}.game-card{min-height:220px;padding:16px}.card-icon{height:70px;font-size:46px}.game-card h3{font-size:17px}.game-card p{font-size:11px}.section-heading h2{font-size:19px}.section-heading p{font-size:11px}
+      .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-card{min-height:220px;padding:16px}.card-icon{height:70px;font-size:46px}.game-card h3{font-size:17px}.game-card p{font-size:12px}.section-heading h2{font-size:19px}.section-heading p{font-size:12px}
       .bottom-note{padding:30px 0 35px}.modal-inner{padding:20px}
+      .close{width:44px;height:44px}input{font-size:16px}
+      dialog{max-height:calc(100dvh - 24px)}.modal-head{gap:8px}.modal-head h2{font-size:21px}.modal-tools{gap:6px}
+      .sound-toggle{min-width:66px;padding:8px 6px;font-size:12px}
     }
-    @media(max-width:360px){.top-note{display:none}.game-card h3{font-size:15px}.game-card{padding:13px}.count-strip{gap:8px;padding:12px 10px}.count-strip strong{font-size:12px}}
+    @media(max-width:600px){.top-note{display:none}}
+    @media(max-width:360px){
+      .top-note{display:none}.hero{padding:45px 0 36px}h1{font-size:40px}h1 span{display:block}.eyebrow{font-size:10px;letter-spacing:.14em}
+      .spark.one{left:2%;top:90px}.spark.two{right:2%;top:155px}
+      .count-strip{gap:8px;padding:12px 10px}.count-strip strong{font-size:12px}
+      .section-heading{align-items:flex-start;flex-direction:column;gap:4px}
+      .games{grid-template-columns:1fr}.game-card{min-height:0;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:12px;padding:16px}
+      .card-icon{grid-column:1;grid-row:1 / 5;height:auto;font-size:40px}.card-top,.game-card h3,.game-card p,.card-bottom{grid-column:2}
+      .game-card h3{font-size:18px}.card-bottom{padding-top:8px}.arrow{width:28px;height:28px}
+      footer .wrap{flex-wrap:wrap}
+    }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
 </head>
@@ -115,7 +135,7 @@
   <canvas id="fireworks" aria-hidden="true"></canvas>
   <header class="wrap topbar">
     <div class="brand"><span>✦</span> PARTY TIME 2027</div>
-    <div class="top-note">和喜歡的人，一起迎接新年</div>
+    <div class="top-controls"><div class="top-note">和喜歡的人，一起迎接新年</div><button class="sound-toggle" type="button" aria-pressed="false">🔊 音效</button></div>
   </header>
   <main class="wrap">
     <section class="hero">
@@ -227,13 +247,62 @@
       <div class="actions"><button class="btn coral" id="pass-start" type="button">開始傳炸彈</button></div>
     </div>
   </dialog>
+  <script src="questions.js"></script>
   <script>
     const $ = id => document.getElementById(id);
     const randomItem = items => items[Math.floor(Math.random() * items.length)];
+    let muted = false, audioContext = null;
+    const activeSounds = new Set();
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    document.querySelectorAll('.modal-head').forEach(head => {
+      const tools = document.createElement('div'); tools.className = 'modal-tools';
+      const toggle = document.querySelector('.sound-toggle').cloneNode(true);
+      tools.append(toggle, head.querySelector('.close')); head.append(tools);
+    });
+    const soundToggles = document.querySelectorAll('.sound-toggle');
+    function updateSoundToggles() {
+      soundToggles.forEach(button => {
+        button.disabled = !AudioContextClass;
+        button.textContent = !AudioContextClass ? '音效不支援' : muted ? '🔇 靜音' : '🔊 音效';
+        button.setAttribute('aria-label', muted ? '開啟音效' : '靜音');
+        button.setAttribute('aria-pressed', String(muted));
+      });
+    }
+    function playSound(kind = 'click') {
+      if (muted || !audioContext || audioContext.state !== 'running') return;
+      const tones = {click: [520, .06], correct: [740, .13], end: [330, .25], bomb: [110, .35], win: [880, .22]};
+      const [frequency, duration] = tones[kind];
+      const oscillator = audioContext.createOscillator(), gain = audioContext.createGain();
+      const now = audioContext.currentTime;
+      oscillator.type = kind === 'bomb' ? 'triangle' : 'sine';
+      oscillator.frequency.setValueAtTime(frequency, now);
+      if (kind === 'bomb') oscillator.frequency.exponentialRampToValueAtTime(55, now + duration);
+      gain.gain.setValueAtTime(.08, now);
+      gain.gain.exponentialRampToValueAtTime(.001, now + duration);
+      oscillator.connect(gain); gain.connect(audioContext.destination);
+      activeSounds.add(oscillator);
+      oscillator.addEventListener('ended', () => activeSounds.delete(oscillator), {once: true});
+      oscillator.start(now); oscillator.stop(now + duration);
+    }
+    soundToggles.forEach(button => button.addEventListener('click', () => {
+      muted = !muted;
+      if (muted) activeSounds.forEach(oscillator => oscillator.stop());
+      updateSoundToggles();
+    }));
+    document.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || button.disabled || button.classList.contains('sound-toggle') || muted || !AudioContextClass) return;
+      if (!audioContext) audioContext = new AudioContextClass();
+      if (audioContext.state === 'suspended') {
+        audioContext.resume().then(() => playSound()).catch(error => console.warn('無法啟用音效', error));
+      } else {
+        playSound();
+      }
+    });
+    updateSoundToggles();
     document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => $(button.dataset.open).showModal()));
     document.querySelectorAll('dialog .close').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
 
-    const undercoverPairs = [['蘋果','水梨'],['西瓜','哈密瓜'],['牛奶','豆漿'],['水餃','鍋貼'],['麵包','蛋糕'],['貓咪','狗狗'],['兔子','松鼠'],['公車','火車'],['雨傘','雨衣'],['牙刷','梳子'],['電視','電影'],['足球','籃球'],['海邊','游泳池'],['春天','秋天'],['手套','襪子'],['披薩','漢堡']];
     let undercoverCount = 0, undercoverPlayer = 0, undercoverSpy = 0, undercoverWords = [], undercoverShowing = false;
     function resetUndercover() {
       $('undercover-setup').classList.remove('hidden');
@@ -252,7 +321,7 @@
       if (!Number.isInteger(count) || count < 3 || count > 20) { $('undercover-count').reportValidity(); return; }
       undercoverCount = count; undercoverPlayer = 1;
       undercoverSpy = Math.floor(Math.random() * count) + 1;
-      undercoverWords = [...randomItem(undercoverPairs)];
+      undercoverWords = [...drawQuestion(undercoverPairs)];
       if (Math.random() < .5) undercoverWords.reverse();
       $('undercover-setup').classList.add('hidden'); $('undercover-play').classList.remove('hidden');
       $('undercover-next').classList.remove('hidden'); $('undercover-result-row').classList.add('hidden');
@@ -295,6 +364,7 @@
       if (guess === numberTarget) {
         $('number-message').textContent = `💥 踩到炸彈！答案是 ${numberTarget}！`;
         $('number-guess').disabled = true; $('number-submit').disabled = true;
+        playSound('bomb');
       } else {
         if (guess < numberTarget) numberLow = guess + 1; else numberHigh = guess - 1;
         $('number-range').textContent = `${numberLow} ～ ${numberHigh}`;
@@ -305,39 +375,33 @@
     $('number-reset').addEventListener('click', resetNumberBomb);
     resetNumberBomb();
 
-    const passTopics = ['說出一種水果','說出一種動物','說出一道家常菜','說出一種蔬菜','說出一種交通工具','說出一種飲料','說出一種運動','說出一種甜點','說出一個家裡的物品','說出一種顏色','說出一個旅遊景點','說出一句新年祝福'];
     let passTimer = null;
     function resetPassBomb() {
       clearTimeout(passTimer); passTimer = null;
+      $('pass-bomb').classList.remove('bomb-ended');
       $('pass-art').textContent = '💣'; $('pass-art').classList.remove('bomb-exploded');
       $('pass-label').textContent = '準備好了嗎？'; $('pass-topic').textContent = '按下開始抽題';
       $('pass-start').disabled = false; $('pass-start').textContent = '開始傳炸彈';
     }
     $('pass-start').addEventListener('click', () => {
+      $('pass-bomb').classList.remove('bomb-ended');
       $('pass-art').textContent = '💣'; $('pass-art').classList.remove('bomb-exploded');
-      $('pass-label').textContent = '輪流回答，快傳給下一位！'; $('pass-topic').textContent = randomItem(passTopics);
+      $('pass-label').textContent = '輪流回答，快傳給下一位！'; $('pass-topic').textContent = drawQuestion(passTopics);
       $('pass-start').disabled = true;
       passTimer = setTimeout(() => {
         passTimer = null; $('pass-art').textContent = '💥'; $('pass-art').classList.add('bomb-exploded');
+        $('pass-bomb').classList.add('bomb-ended');
         $('pass-label').textContent = '砰！炸彈爆炸了！'; $('pass-start').disabled = false; $('pass-start').textContent = '再玩一次';
+        playSound('bomb');
       }, 15000 + Math.random() * 30000);
     });
     $('pass-bomb').addEventListener('close', resetPassBomb);
 
-    const words = ['刷牙','企鵝','打籃球','吹風機','煮泡麵','長頸鹿','放煙火','拍全家福','騎腳踏車','跳繩','大象','包水餃','打噴嚏','游泳','洗頭髮','唱歌','小貓','爬山','開車','吃西瓜','拍蚊子','猴子','打羽球','吹蠟燭','機器人','釣魚','打電話','溜冰','睡懶覺','拆禮物','烤肉','雨傘','袋鼠','跳舞','刷地板','吹氣球','划船','抓癢','摺衣服','吃火鍋'];
-    let wordDeck = [], score = 0, skips = 0, gameEnd = 0, gameTimer = null;
-    function nextWord() {
-      if (!wordDeck.length) {
-        wordDeck = [...words];
-        for (let i = wordDeck.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [wordDeck[i], wordDeck[j]] = [wordDeck[j], wordDeck[i]];
-        }
-      }
-      $('word').textContent = wordDeck.pop();
-    }
+    let score = 0, skips = 0, gameEnd = 0, gameTimer = null;
+    function nextWord() { $('word').textContent = drawQuestion(words); }
     function finishGame() {
       clearInterval(gameTimer); gameTimer = null;
+      playSound('end');
       $('timer').textContent = '00:00';
       $('charades-label').textContent = '時間到！你的成績是';
       $('word').textContent = `答對 ${score} 題！`;
@@ -351,7 +415,7 @@
       if (!remaining) finishGame();
     }
     $('start-game').addEventListener('click', () => {
-      score = 0; skips = 0; wordDeck = [];
+      score = 0; skips = 0;
       $('score').textContent = score; $('skips').textContent = skips;
       $('charades-label').textContent = '請用動作表演';
       $('charades-start-row').classList.add('hidden'); $('charades-play-row').classList.remove('hidden');
@@ -360,18 +424,20 @@
     });
     function advanceWord(correct) {
       if (Date.now() >= gameEnd) { finishGame(); return; }
-      if (correct) $('score').textContent = ++score;
+      if (correct) { $('score').textContent = ++score; playSound('correct'); }
       else $('skips').textContent = ++skips;
       nextWord();
     }
     $('correct-word').addEventListener('click', () => advanceWord(true));
     $('skip-word').addEventListener('click', () => advanceWord(false));
     $('charades').addEventListener('close', () => {
-      if (gameTimer) { clearInterval(gameTimer); gameTimer = null; $('charades-play-row').classList.add('hidden'); $('charades-start-row').classList.remove('hidden'); $('charades-label').textContent = '準備好了嗎？'; $('word').textContent = '挑戰即將開始'; $('timer').textContent = '01:00'; $('start-game').textContent = '重新開始'; }
+      clearInterval(gameTimer); gameTimer = null; score = 0; skips = 0;
+      $('score').textContent = score; $('skips').textContent = skips;
+      $('charades-play-row').classList.add('hidden'); $('charades-start-row').classList.remove('hidden');
+      $('charades-label').textContent = '準備好了嗎？'; $('word').textContent = '挑戰即將開始';
+      $('timer').textContent = '01:00'; $('start-game').textContent = '開始挑戰';
     });
 
-    const truths = ['今年最讓你開心的一件事是什麼？','你最想感謝在場的誰？為什麼？','如果可以擁有一種超能力，你想要什麼？','你小時候的夢想是什麼？','你最喜歡的家庭回憶是什麼？','新的一年最想學會什麼？','如果明天放假，你最想怎麼度過？','你最喜歡的一道家常菜是什麼？','今年有哪件小事讓你覺得很幸福？','你想對一年後的自己說什麼？','你覺得自己最棒的優點是什麼？','如果全家一起旅行，你最想去哪裡？'];
-    const dares = ['用三種不同的聲音說「新年快樂」！','模仿一種動物，讓大家猜猜看。','用動作表演你最喜歡的運動。','即興跳一段 10 秒的快樂舞。','用主播的口吻播報今天的派對新聞。','對左邊的人送上一句真心的祝福。','用唱歌的方式介紹自己的名字。','擺出最有氣勢的超級英雄姿勢。','用一句話稱讚在場的每一個人。','假裝自己是廚師，介紹一道想像中的料理。','和大家一起拍一張搞怪的合照。','用肢體動作比出一個愛心送給大家。'];
     const colors = ['#f4c778','#f18f7e','#b4d9bd','#a7bdd3','#e6b3ae','#d7c3e3','#e7d99d','#a5d1d1'];
     let players = [], wheelRotation = 0, spinning = false, spinTimeout = null;
     function renderPlayers() {
@@ -402,7 +468,8 @@
     $('player-form').addEventListener('submit', event => {
       event.preventDefault();
       const name = $('player-name').value.trim();
-      if (!name || spinning) return;
+      if (spinning) return;
+      if (!name) { $('player-result').textContent = '請先輸入玩家名字！'; $('player-name').focus(); return; }
       if (players.length >= 8) { $('player-result').textContent = '最多加入 8 位玩家喔！'; return; }
       if (players.includes(name)) { $('player-result').textContent = '這個名字已經加入囉！'; return; }
       players.push(name); $('player-name').value = ''; clearSelection(); renderPlayers(); $('player-name').focus();
@@ -422,6 +489,7 @@
         $('player-form').querySelector('button').disabled = false; renderPlayers();
         $('player-result').textContent = `就是 ${players[selected]}！來選一種題目吧！`;
         $('draw-truth').disabled = false; $('draw-dare').disabled = false;
+        playSound('win');
       }, 3000);
     });
     $('truth').addEventListener('close', () => {
@@ -433,23 +501,11 @@
         clearSelection(); renderPlayers();
       }
     });
-    $('draw-truth').addEventListener('click', () => { $('question').textContent = `真心話：${randomItem(truths)}`; });
-    $('draw-dare').addEventListener('click', () => { $('question').textContent = `大冒險：${randomItem(dares)}`; });
+    $('draw-truth').addEventListener('click', () => { $('question').textContent = `真心話：${drawQuestion(truths)}`; });
+    $('draw-dare').addEventListener('click', () => { $('question').textContent = `大冒險：${drawQuestion(dares)}`; });
 
-    const fortunes = [
-      ['閃閃發光籤','新的一年，你的笑容將成為家人朋友的最佳充電器！'],
-      ['好事成雙籤','好運正在排隊報到，連最後一塊點心都可能剛好留給你。'],
-      ['靈感滿滿籤','你的奇妙點子即將冒出頭，勇敢試試，驚喜就在下一步！'],
-      ['幸福飽飽籤','2027 的你，餐桌有美食，身邊有笑聲，日子有滋有味。'],
-      ['勇氣加倍籤','小小的嘗試也很了不起，每一步都在帶你靠近想去的地方。'],
-      ['貴人相伴籤','需要幫忙時別忘了開口，溫暖的隊友就在你身邊！'],
-      ['好夢發芽籤','把心願好好種下，慢慢照顧，屬於你的花會在適合的時候盛開。'],
-      ['快樂滿格籤','新的一年，記得多休息、多大笑，也別忘了為自己鼓掌！'],
-      ['驚喜連連籤','平凡的日子裡藏著小驚喜，記得抬頭看看，你會發現更多美好。'],
-      ['人氣旺旺籤','你的好心情很有感染力，今年的歡笑可能比紅包還要多！']
-    ];
     $('draw-fortune').addEventListener('click', () => {
-      const [title, text] = randomItem(fortunes); $('fortune-title').textContent = title; $('fortune-text').textContent = text; $('draw-fortune').textContent = '再抽一支';
+      $('fortune-title').textContent = '新年好運籤'; $('fortune-text').textContent = drawQuestion(fortunes); $('draw-fortune').textContent = '再抽一支';
     });
 
     const newYear = Date.parse('2026-12-31T16:00:00Z');
@@ -462,23 +518,30 @@
       $('mini-countdown').textContent = remaining ? `${days} 天 ${pad(hours)} : ${pad(minutes)} : ${pad(seconds)}` : '🎉 2027 新年快樂！';
       if (!remaining && !celebrating) {
         celebrating = true; $('count-message').textContent = '🎉 新年快樂！願 2027 充滿幸福與歡笑！';
-        startFireworks($('fireworks')); startFireworks($('modal-fireworks'));
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          startFireworks($('fireworks')); startFireworks($('modal-fireworks'));
+        }
       }
     }
     function startFireworks(canvas) {
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-      let particles = [], lastBurst = 0;
+      let particles = [], lastBurst = 0, startTime = null;
       function resize() {
         const bounds = canvas.getBoundingClientRect();
         canvas.width = bounds.width * devicePixelRatio; canvas.height = bounds.height * devicePixelRatio;
         ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
       }
       resize(); window.addEventListener('resize', resize);
-      new ResizeObserver(resize).observe(canvas);
+      const observer = new ResizeObserver(resize); observer.observe(canvas);
       function frame(time) {
+        if (startTime === null) startTime = time;
         const width = canvas.width / devicePixelRatio, height = canvas.height / devicePixelRatio;
         ctx.clearRect(0, 0, width, height);
+        if (time - startTime >= 15000) {
+          window.removeEventListener('resize', resize); observer.disconnect();
+          return;
+        }
         if (time - lastBurst > 800) {
           lastBurst = time;
           const x = width * (.15 + Math.random() * .7), y = height * (.1 + Math.random() * .4), color = randomItem(['#f6cb73','#f28773','#a9d8bd','#ffffff','#b8c5ef']);
