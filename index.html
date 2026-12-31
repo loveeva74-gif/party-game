@@ -107,6 +107,34 @@
     .bomb-ended .intro{color:#fff}
     #number-bomb:not(.bomb-ended) .bomb-art,.bomb-ended #number-fields,.bomb-ended #number-submit{display:none}
     #number-fields{margin-top:16px}
+    .adult-zone{margin-top:46px}
+    .adult-locked{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px;border:1px dashed #ffffff40;border-radius:17px;background:#ffffff08}
+    .adult-locked p{margin:0;color:#c1c9cb;font-size:14px}
+    .adult-locked .btn{flex:none}
+    .adult-notice{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#3b2030;color:#ffe3e8;font-size:13px;line-height:1.7}
+    .adult-games .game-card:nth-child(1){background:#e9a9b2}.adult-games .game-card:nth-child(2){background:#d3b4e2}.adult-games .game-card:nth-child(3){background:#f1c297}.adult-games .game-card:nth-child(4){background:#a9d0c7}
+    .adult-rules{margin:0 0 18px;padding-left:20px;color:#e0e8e5;font-size:14px;line-height:1.8}
+    .age-check{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #ffffff2c;border-radius:12px;background:#111c2a;font-weight:800;cursor:pointer}
+    .age-check input{flex:none;width:22px;height:22px;margin:2px 0 0;padding:0;accent-color:var(--coral)}
+    .mode-switch{min-width:0;margin:0 0 16px;padding:0;border:0}
+    .mode-switch legend{margin-bottom:6px;padding:0;color:#bdc8ca;font-size:13px;font-weight:800}
+    .mode-options{display:flex;gap:6px;padding:4px;border:1px solid #ffffff24;border-radius:12px;background:#111c2a}
+    .mode-options label{position:relative;flex:1;cursor:pointer}
+    .mode-options input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
+    .mode-options span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;border-radius:9px;color:#c4cdd0;font-size:14px;font-weight:800;text-align:center}
+    .mode-options input:checked+span{background:var(--yellow);color:#172331}
+    .mode-options input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+    .adult-word{font-size:clamp(22px,5.5vw,30px);letter-spacing:.03em;line-height:1.45}
+    .adult-result{margin-top:8px;font-size:18px;font-weight:900;line-height:1.6;overflow-wrap:anywhere}
+    .dice-face{font-size:78px;line-height:1.1}
+    .dice-extra{margin-top:8px;color:var(--yellow);font-size:15px;font-weight:800}
+    .dice-extra:empty{display:none}
+    .dice-rules{display:grid;gap:6px;margin:18px 0 0;padding:0;list-style:none}
+    .dice-rules li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px;border:1px solid #ffffff14;border-radius:10px;background:#111c2a;font-size:13px}
+    .dice-rules li.active{border-color:var(--yellow);background:#3a3420}
+    .dice-pip{font-size:24px;line-height:1}
+    .spin-legend{margin:0 0 6px;color:#aab8be;font-size:13px;text-align:center}
+    .water-tip{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#1d4a5c;color:#e3f6ff;font-size:14px;font-weight:800;text-align:center}
     @keyframes bomb-burst{0%{transform:scale(.5) rotate(-15deg)}50%{transform:scale(1.35) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
     #fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
     #modal-fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -118,6 +146,7 @@
       .close{width:44px;height:44px}input{font-size:16px}
       dialog{max-height:calc(100dvh - 24px)}.modal-head{gap:8px}.modal-head h2{font-size:21px}.modal-tools{gap:6px}
       .sound-toggle{min-width:66px;padding:8px 6px;font-size:12px}
+      .adult-locked{flex-direction:column;align-items:stretch;padding:18px}
     }
     @media(max-width:600px){.top-note{display:none}}
     @media(max-width:360px){
@@ -129,6 +158,7 @@
       .card-icon{grid-column:1;grid-row:1 / 5;height:auto;font-size:40px}.card-top,.game-card h3,.game-card p,.card-bottom{grid-column:2}
       .game-card h3{font-size:18px}.card-bottom{padding-top:8px}.arrow{width:28px;height:28px}
       footer .wrap{flex-wrap:wrap}
+      .mode-options span{font-size:13px}.modal-head h2{font-size:19px}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
@@ -157,6 +187,23 @@
         <button class="game-card" data-open="undercover"><span class="card-top"><span>GAME 04</span><span>✳</span></span><span class="card-icon" aria-hidden="true">🕵️</span><h3>誰是臥底</h3><p>輪流看詞，找出不一樣的人</p><span class="card-bottom"><span>開始遊戲</span><span class="arrow">↗</span></span></button>
         <button class="game-card" data-open="number-bomb"><span class="card-top"><span>GAME 05</span><span>✳</span></span><span class="card-icon" aria-hidden="true">🔢</span><h3>數字炸彈</h3><p>猜個數字，小心踩到炸彈</p><span class="card-bottom"><span>開始猜數字</span><span class="arrow">↗</span></span></button>
         <button class="game-card" data-open="pass-bomb"><span class="card-top"><span>GAME 06</span><span>✳</span></span><span class="card-icon" aria-hidden="true">💣</span><h3>傳炸彈</h3><p>說出答案，快把炸彈傳出去</p><span class="card-bottom"><span>開始傳炸彈</span><span class="arrow">↗</span></span></button>
+      </div>
+    </section>
+    <section class="adult-zone" id="adult-zone" aria-labelledby="adult-title">
+      <div class="section-heading"><h2 id="adult-title">🍷 大人微醺專區</h2><p>限 18 歲以上・適量飲酒</p></div>
+      <div class="adult-locked" id="adult-locked">
+        <p>國王遊戲、我從來沒有、骰子指令、轉盤抽人。每個遊戲都能選「喝酒」或「飲料／小懲罰」模式，任何人都可以跳過。</p>
+        <button class="btn coral" id="adult-enter" type="button">🔞 確認年滿 18 歲後進入</button>
+      </div>
+      <div class="hidden" id="adult-unlocked">
+        <p class="adult-notice">🔞 僅限 18 歲以上｜飲酒過量，有害健康｜酒後不開車｜每次只喝一小口，不勸酒、不勉強，任何人都可以按「跳過」。</p>
+        <div class="games adult-games">
+          <button class="game-card" type="button" data-adult-open="adult-king"><span class="card-top"><span>ADULTS 01</span><span>18+</span></span><span class="card-icon" aria-hidden="true">👑</span><h3>國王遊戲</h3><p>抽籤當國王，對號碼下指令</p><span class="card-bottom"><span>開始抽籤</span><span class="arrow">↗</span></span></button>
+          <button class="game-card" type="button" data-adult-open="adult-never"><span class="card-top"><span>ADULTS 02</span><span>18+</span></span><span class="card-icon" aria-hidden="true">🙋</span><h3>我從來沒有</h3><p>做過的人接受小懲罰</p><span class="card-bottom"><span>開始抽題</span><span class="arrow">↗</span></span></button>
+          <button class="game-card" type="button" data-adult-open="adult-dice"><span class="card-top"><span>ADULTS 03</span><span>18+</span></span><span class="card-icon" aria-hidden="true">🎲</span><h3>骰子指令</h3><p>擲出點數，照指令行動</p><span class="card-bottom"><span>擲骰子</span><span class="arrow">↗</span></span></button>
+          <button class="game-card" type="button" data-adult-open="adult-spin"><span class="card-top"><span>ADULTS 04</span><span>18+</span></span><span class="card-icon" aria-hidden="true">🎯</span><h3>轉盤抽人</h3><p>喝一口、指定別人或安全過關</p><span class="card-bottom"><span>轉動轉盤</span><span class="arrow">↗</span></span></button>
+        </div>
+        <div class="actions"><button class="btn secondary" id="adult-leave" type="button">離開大人專區</button></div>
       </div>
     </section>
     <div class="bottom-note">不用準備，只要帶著好心情 <span>♥</span></div>
@@ -258,6 +305,92 @@
       <p class="intro">開始後依照題目輪流說出不重複的答案，答完把手機傳給下一位！爆炸時拿著手機的人中獎。</p>
       <div class="display-box" aria-live="polite"><div class="bomb-art" id="pass-art" aria-hidden="true">💣</div><div class="display-label" id="pass-label">準備好了嗎？</div><div class="word" id="pass-topic">按下開始抽題</div></div>
       <div class="actions"><button class="btn coral" id="pass-start" type="button">開始傳炸彈</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="adult-gate">
+    <div class="modal-inner">
+      <div class="modal-head"><div><small>ADULTS ONLY · 18+</small><h2>🔞 年齡確認</h2></div><button class="close" aria-label="關閉年齡確認">×</button></div>
+      <p class="intro">大人微醺專區含飲酒遊戲，僅限所有參加者都已年滿 18 歲。</p>
+      <ul class="adult-rules">
+        <li>飲酒過量，有害健康；酒後請勿開車。</li>
+        <li>每次只喝一小口，量力而為，不勸酒、不勉強。</li>
+        <li>不想喝隨時可改「飲料／小懲罰」模式，或直接按「跳過」。</li>
+      </ul>
+      <form id="adult-gate-form">
+        <label class="age-check"><input type="checkbox" id="adult-age-confirm" required><span>我確認在場所有參加者都已年滿 18 歲</span></label>
+        <div class="actions"><button class="btn secondary" id="adult-gate-cancel" type="button">返回</button><button class="btn coral" type="submit">確認進入</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="adult-king">
+    <div class="modal-inner">
+      <div class="modal-head"><div><small>ADULTS 01 · KING'S GAME</small><h2>👑 國王遊戲</h2></div><button class="close" aria-label="關閉國王遊戲">×</button></div>
+      <p class="intro">每人輪流偷看自己的籤，抽到國王的人公開身份，再對號碼下指令。指令要友善、不勉強，任何人都可以跳過。</p>
+      <fieldset class="mode-switch"><legend>遊戲模式</legend><div class="mode-options"><label><input type="radio" name="king-mode" value="drink"><span>🍺 喝酒</span></label><label><input type="radio" name="king-mode" value="soft" checked><span>🥤 飲料／小懲罰</span></label></div></fieldset>
+      <form id="king-setup">
+        <label class="game-field" for="king-count">玩家人數（3 至 20 人）</label>
+        <input class="game-input" id="king-count" type="number" inputmode="numeric" min="3" max="20" step="1" value="5" required>
+        <div class="actions"><button class="btn" type="submit">開始抽籤</button></div>
+      </form>
+      <div id="king-play" class="hidden">
+        <div class="display-box" aria-live="polite"><div class="display-label" id="king-label"></div><div class="word" id="king-word"></div></div>
+        <div class="actions"><button class="btn" id="king-next" type="button"></button></div>
+        <div id="king-command-area" class="hidden">
+          <div class="prompt" id="king-prompt" aria-live="polite"></div>
+          <div class="actions"><button class="btn coral" id="king-command" type="button">抽國王指令</button><button class="btn secondary" id="king-skip" type="button" disabled>跳過</button></div>
+        </div>
+        <p class="water-tip hidden" id="king-water" role="status"></p>
+        <div class="actions"><button class="btn secondary" id="king-redraw" type="button">再玩一輪</button><button class="btn secondary" id="king-reset" type="button">重設人數</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="adult-never">
+    <div class="modal-inner">
+      <div class="modal-head"><div><small>ADULTS 02 · NEVER HAVE I EVER</small><h2>🙋 我從來沒有</h2></div><button class="close" aria-label="關閉我從來沒有">×</button></div>
+      <p class="intro">一人大聲念出題目，做過這件事的人接受懲罰。不想回答或不想喝，隨時按「跳過」。</p>
+      <fieldset class="mode-switch"><legend>遊戲模式</legend><div class="mode-options"><label><input type="radio" name="never-mode" value="drink"><span>🍺 喝酒</span></label><label><input type="radio" name="never-mode" value="soft" checked><span>🥤 飲料／小懲罰</span></label></div></fieldset>
+      <div class="display-box" aria-live="polite"><div class="display-label">大聲念出來</div><div class="word adult-word" id="never-text"></div></div>
+      <div class="prompt" id="never-rule" aria-live="polite"></div>
+      <p class="water-tip hidden" id="never-water" role="status"></p>
+      <div class="actions"><button class="btn coral" id="never-draw" type="button">抽一題</button><button class="btn secondary" id="never-skip" type="button" disabled>跳過</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="adult-dice">
+    <div class="modal-inner">
+      <div class="modal-head"><div><small>ADULTS 03 · DICE ORDERS</small><h2>🎲 骰子指令</h2></div><button class="close" aria-label="關閉骰子指令">×</button></div>
+      <p class="intro">輪流擲骰子，依照點數執行指令。被點到的人也可以按「跳過」。</p>
+      <fieldset class="mode-switch"><legend>遊戲模式</legend><div class="mode-options"><label><input type="radio" name="dice-mode" value="drink"><span>🍺 喝酒</span></label><label><input type="radio" name="dice-mode" value="soft" checked><span>🥤 飲料／小懲罰</span></label></div></fieldset>
+      <div class="display-box" aria-live="polite"><div class="dice-face" id="dice-face" aria-hidden="true">🎲</div><div class="display-label" id="dice-label"></div><div class="adult-result" id="dice-result"></div><div class="dice-extra" id="dice-extra"></div></div>
+      <p class="water-tip hidden" id="dice-water" role="status"></p>
+      <div class="actions"><button class="btn coral" id="dice-roll" type="button">擲骰子</button><button class="btn secondary" id="dice-skip" type="button" disabled>跳過</button></div>
+      <ol class="dice-rules" id="dice-rules" aria-label="骰子點數指令">
+        <li><span class="dice-pip" aria-hidden="true">⚀</span><b>1 點</b><span class="dice-rule-text"></span></li>
+        <li><span class="dice-pip" aria-hidden="true">⚁</span><b>2 點</b><span class="dice-rule-text"></span></li>
+        <li><span class="dice-pip" aria-hidden="true">⚂</span><b>3 點</b><span class="dice-rule-text"></span></li>
+        <li><span class="dice-pip" aria-hidden="true">⚃</span><b>4 點</b><span class="dice-rule-text"></span></li>
+        <li><span class="dice-pip" aria-hidden="true">⚄</span><b>5 點</b><span class="dice-rule-text"></span></li>
+        <li><span class="dice-pip" aria-hidden="true">⚅</span><b>6 點</b><span class="dice-rule-text"></span></li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="adult-spin">
+    <div class="modal-inner">
+      <div class="modal-head"><div><small>ADULTS 04 · SPIN &amp; PICK</small><h2>🎯 轉盤抽人</h2></div><button class="close" aria-label="關閉轉盤抽人">×</button></div>
+      <p class="intro">加入至少 2 位玩家後轉動轉盤，被選中的人會抽到「喝一口」「指定別人」或「安全過關」。</p>
+      <fieldset class="mode-switch"><legend>遊戲模式</legend><div class="mode-options"><label><input type="radio" name="spin-mode" value="drink"><span>🍺 喝酒</span></label><label><input type="radio" name="spin-mode" value="soft" checked><span>🥤 飲料／小懲罰</span></label></div></fieldset>
+      <form class="field-row" id="spin-player-form"><input id="spin-player-name" maxlength="12" placeholder="輸入玩家名字" aria-label="玩家名字" autocomplete="off"><button class="btn coral" type="submit">加入</button></form>
+      <div class="chips" id="spin-players" aria-label="玩家名單"></div>
+      <div class="wheel-area"><div class="pointer"></div><div class="wheel" id="spin-wheel"></div><div class="wheel-center"></div></div>
+      <p class="spin-legend" id="spin-legend"></p>
+      <div class="result" id="spin-result" aria-live="polite"></div>
+      <div class="prompt" id="spin-detail" aria-live="polite"></div>
+      <p class="water-tip hidden" id="spin-water" role="status"></p>
+      <div class="actions"><button class="btn coral" id="spin-start" type="button">轉動轉盤</button><button class="btn secondary" id="spin-skip" type="button" disabled>跳過</button></div>
     </div>
   </dialog>
   <script src="questions.js"></script>
@@ -469,25 +602,35 @@
 
     const colors = ['#f4c778','#f18f7e','#b4d9bd','#a7bdd3','#e6b3ae','#d7c3e3','#e7d99d','#a5d1d1'];
     let players = [], wheelRotation = 0, spinning = false, spinTimeout = null;
-    function renderPlayers() {
-      $('players').replaceChildren();
-      players.forEach((name, index) => {
+    function renderChips(container, names, disabled, onRemove) {
+      container.replaceChildren();
+      names.forEach((name, index) => {
         const chip = document.createElement('span'); chip.className = 'chip';
         const text = document.createElement('span'); text.textContent = name;
-        const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `移除 ${name}`); remove.disabled = spinning;
-        remove.addEventListener('click', () => { players.splice(index, 1); clearSelection(); renderPlayers(); });
-        chip.append(text, remove); $('players').append(chip);
+        const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `移除 ${name}`); remove.disabled = disabled;
+        remove.addEventListener('click', () => onRemove(index));
+        chip.append(text, remove); container.append(chip);
       });
-      const wheel = $('wheel'); wheel.replaceChildren();
-      if (!players.length) { wheel.style.background = '#738998'; return; }
-      const step = 360 / players.length;
-      wheel.style.background = `conic-gradient(from ${-step / 2}deg, ${players.map((_, i) => `${colors[i % colors.length]} ${i * step}deg ${(i + 1) * step}deg`).join(',')})`;
-      players.forEach((name, i) => {
+    }
+    function paintWheel(wheel, names) {
+      wheel.replaceChildren();
+      if (!names.length) { wheel.style.background = '#738998'; return; }
+      const step = 360 / names.length;
+      wheel.style.background = `conic-gradient(from ${-step / 2}deg, ${names.map((_, i) => `${colors[i % colors.length]} ${i * step}deg ${(i + 1) * step}deg`).join(',')})`;
+      names.forEach((name, i) => {
         const label = document.createElement('div'); label.className = 'wheel-label';
         const text = document.createElement('span'); text.textContent = name;
         text.style.transform = `translate(-50%, -50%) rotate(${i * step}deg) translateY(-76px) rotate(${-i * step}deg)`;
         label.append(text); wheel.append(label);
       });
+    }
+    function nextRotation(rotation, selected, count) {
+      const target = (360 - selected * 360 / count) % 360;
+      return rotation + 1800 + (target - rotation % 360 + 360) % 360;
+    }
+    function renderPlayers() {
+      renderChips($('players'), players, spinning, index => { players.splice(index, 1); clearSelection(); renderPlayers(); });
+      paintWheel($('wheel'), players);
     }
     function clearSelection() {
       $('draw-truth').disabled = true; $('draw-dare').disabled = true;
@@ -510,8 +653,7 @@
       $('player-form').querySelector('button').disabled = true; clearSelection(); renderPlayers();
       $('player-result').textContent = '轉盤轉動中…';
       const selected = Math.floor(Math.random() * players.length);
-      const target = (360 - selected * 360 / players.length) % 360;
-      wheelRotation += 1800 + (target - wheelRotation % 360 + 360) % 360;
+      wheelRotation = nextRotation(wheelRotation, selected, players.length);
       $('wheel').style.transform = `rotate(${wheelRotation}deg)`;
       spinTimeout = setTimeout(() => {
         spinning = false; spinTimeout = null; $('spin').disabled = false; $('player-name').disabled = false;
@@ -536,6 +678,245 @@
     $('draw-fortune').addEventListener('click', () => {
       $('fortune-title').textContent = '新年好運籤'; $('fortune-text').textContent = drawQuestion(fortunes); $('draw-fortune').textContent = '再抽一支';
     });
+
+    // 大人微醺專區
+    const shuffled = items => {
+      const list = [...items];
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    };
+    let adultUnlocked = false;
+    function setAdultUnlocked(unlocked) {
+      adultUnlocked = unlocked;
+      $('adult-locked').classList.toggle('hidden', unlocked);
+      $('adult-unlocked').classList.toggle('hidden', !unlocked);
+    }
+    function openAdultGate() { $('adult-age-confirm').checked = false; $('adult-gate').showModal(); }
+    $('adult-enter').addEventListener('click', openAdultGate);
+    $('adult-gate-cancel').addEventListener('click', () => $('adult-gate').close());
+    $('adult-gate-form').addEventListener('submit', event => {
+      event.preventDefault();
+      if (!$('adult-age-confirm').checked) { $('adult-age-confirm').reportValidity(); return; }
+      $('adult-gate').close(); setAdultUnlocked(true);
+      $('adult-unlocked').querySelector('.game-card').focus();
+    });
+    $('adult-leave').addEventListener('click', () => { setAdultUnlocked(false); $('adult-enter').focus(); });
+    document.querySelectorAll('[data-adult-open]').forEach(button => button.addEventListener('click', () => {
+      if (adultUnlocked) $(button.dataset.adultOpen).showModal(); else openAdultGate();
+    }));
+
+    const skippedText = '已跳過，不用喝也不用懲罰，不需要任何理由 🙌';
+    const adultMode = game => document.querySelector(`input[name="${game}-mode"]:checked`).value;
+    const penaltyText = (game, small) => adultMode(game) === 'drink' ? '喝一小口酒' : `喝一口飲料，或${small}`;
+    const fillPenalty = (text, game, small) => text.replaceAll('{penalty}', penaltyText(game, small));
+    const nextWaterGap = () => 3 + Math.floor(Math.random() * 4);
+    let waterCountdown = nextWaterGap();
+    function remindWater(game) {
+      const tip = $(`${game}-water`);
+      if (--waterCountdown > 0) { tip.classList.add('hidden'); return; }
+      waterCountdown = nextWaterGap();
+      tip.textContent = drawQuestion(waterTips); tip.classList.remove('hidden');
+    }
+    const hideWater = game => $(`${game}-water`).classList.add('hidden');
+    const adultRenderers = {};
+    document.querySelectorAll('.mode-switch input').forEach(input => input.addEventListener('change', () => adultRenderers[input.name.replace('-mode', '')]()));
+
+    let kingCount = 0, kingPlayer = 0, kingLots = [], kingShowing = false, kingCurrent = null;
+    function renderKing() {
+      if (!kingCurrent) { $('king-prompt').textContent = '國王按「抽國王指令」，或自己出一個友善的指令。'; return; }
+      $('king-prompt').textContent = kingCurrent.skipped ? skippedText : `👑 ${fillPenalty(kingCurrent.text, 'king', kingCurrent.small)}`;
+    }
+    adultRenderers.king = renderKing;
+    function resetKing() {
+      kingCurrent = null;
+      $('king-setup').classList.remove('hidden'); $('king-play').classList.add('hidden');
+      hideWater('king'); renderKing();
+    }
+    function prepareKingPlayer() {
+      kingShowing = false;
+      $('king-label').textContent = `請把手機交給第 ${kingPlayer} 位玩家`;
+      $('king-word').textContent = '確認沒有人偷看';
+      $('king-next').textContent = '查看我的籤';
+    }
+    function startKingRound() {
+      kingLots = shuffled(['king', ...Array.from({length: kingCount - 1}, (_, i) => i + 1)]);
+      kingPlayer = 1; kingCurrent = null;
+      $('king-setup').classList.add('hidden'); $('king-play').classList.remove('hidden');
+      $('king-next').classList.remove('hidden'); $('king-command-area').classList.add('hidden');
+      $('king-skip').disabled = true; $('king-command').textContent = '抽國王指令';
+      hideWater('king'); renderKing(); prepareKingPlayer();
+    }
+    $('king-setup').addEventListener('submit', event => {
+      event.preventDefault();
+      const count = Number($('king-count').value);
+      if (!Number.isInteger(count) || count < 3 || count > 20) { $('king-count').reportValidity(); return; }
+      kingCount = count; startKingRound();
+    });
+    $('king-next').addEventListener('click', () => {
+      if (!kingShowing) {
+        kingShowing = true;
+        const lot = kingLots[kingPlayer - 1];
+        $('king-label').textContent = `第 ${kingPlayer} 位玩家的籤`;
+        $('king-word').textContent = lot === 'king' ? '👑 你是國王！' : `你是 ${lot} 號`;
+        $('king-next').textContent = '看完了，隱藏';
+      } else if (kingPlayer < kingCount) {
+        kingPlayer++; prepareKingPlayer();
+      } else {
+        $('king-label').textContent = '所有人都抽完籤了';
+        $('king-word').textContent = '👑 請國王公開身份！';
+        $('king-next').classList.add('hidden'); $('king-command-area').classList.remove('hidden');
+      }
+    });
+    $('king-command').addEventListener('click', () => {
+      const [a, b] = shuffled(Array.from({length: kingCount - 1}, (_, i) => i + 1));
+      kingCurrent = {text: drawQuestion(kingCommands).replaceAll('{a}', a).replaceAll('{b}', b), small: drawQuestion(smallPenalties), skipped: false};
+      $('king-skip').disabled = false; $('king-command').textContent = '再抽一個指令';
+      renderKing(); remindWater('king');
+    });
+    $('king-skip').addEventListener('click', () => { kingCurrent.skipped = true; $('king-skip').disabled = true; renderKing(); });
+    $('king-redraw').addEventListener('click', startKingRound);
+    $('king-reset').addEventListener('click', resetKing);
+    $('adult-king').addEventListener('close', resetKing);
+
+    let neverCurrent = null;
+    function renderNever() {
+      if (!neverCurrent) {
+        $('never-text').textContent = '按下「抽一題」開始';
+        $('never-rule').textContent = adultMode('never') === 'drink' ? '做過的人喝一小口酒' : '做過的人喝一口飲料，或做一個小懲罰';
+        return;
+      }
+      $('never-text').textContent = `我從來沒有${neverCurrent.text}`;
+      $('never-rule').textContent = neverCurrent.skipped ? skippedText : `做過的人${penaltyText('never', neverCurrent.small)}`;
+    }
+    adultRenderers.never = renderNever;
+    $('never-draw').addEventListener('click', () => {
+      neverCurrent = {text: drawQuestion(neverHave), small: drawQuestion(smallPenalties), skipped: false};
+      $('never-draw').textContent = '下一題'; $('never-skip').disabled = false;
+      renderNever(); remindWater('never');
+    });
+    $('never-skip').addEventListener('click', () => { neverCurrent.skipped = true; $('never-skip').disabled = true; renderNever(); });
+    $('adult-never').addEventListener('close', () => {
+      neverCurrent = null; $('never-draw').textContent = '抽一題'; $('never-skip').disabled = true;
+      hideWater('never'); renderNever();
+    });
+
+    const diceFaces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+    const diceRules = ['擲到的人自己{penalty}','左手邊的人{penalty}','右手邊的人{penalty}','回答一題真心話，不想回答就{penalty}','指定另一位玩家{penalty}（對方也可以跳過）','安全過關！換下一位擲骰子 🎉'];
+    let diceCurrent = null, diceTimer = null;
+    function renderDice() {
+      const generic = adultMode('dice') === 'drink' ? '喝一小口酒' : '喝一口飲料或做小懲罰';
+      $('dice-rules').querySelectorAll('li').forEach((item, index) => {
+        item.querySelector('.dice-rule-text').textContent = diceRules[index].replace('{penalty}', generic);
+        item.classList.toggle('active', !diceTimer && diceCurrent?.face === index + 1);
+      });
+      if (diceTimer) return;
+      if (!diceCurrent) {
+        $('dice-face').textContent = '🎲'; $('dice-label').textContent = '準備好了嗎？';
+        $('dice-result').textContent = '按下「擲骰子」看看指令'; $('dice-extra').textContent = '';
+        return;
+      }
+      $('dice-face').textContent = diceFaces[diceCurrent.face - 1];
+      $('dice-label').textContent = `擲出 ${diceCurrent.face} 點`;
+      $('dice-result').textContent = diceCurrent.skipped ? skippedText : fillPenalty(diceRules[diceCurrent.face - 1], 'dice', diceCurrent.small);
+      $('dice-extra').textContent = diceCurrent.truth && !diceCurrent.skipped ? `真心話：${diceCurrent.truth}` : '';
+    }
+    adultRenderers.dice = renderDice;
+    function finishDiceRoll(face) {
+      clearInterval(diceTimer); diceTimer = null;
+      diceCurrent = {face, small: drawQuestion(smallPenalties), truth: face === 4 ? drawQuestion(truths) : '', skipped: false};
+      $('dice-roll').disabled = false; $('dice-skip').disabled = face === 6;
+      renderDice(); remindWater('dice'); playSound(face === 6 ? 'win' : 'correct');
+    }
+    $('dice-roll').addEventListener('click', () => {
+      if (diceTimer) return;
+      const face = Math.floor(Math.random() * 6) + 1;
+      diceCurrent = null; $('dice-roll').disabled = true; $('dice-skip').disabled = true; hideWater('dice');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finishDiceRoll(face); return; }
+      let ticks = 0;
+      diceTimer = setInterval(() => {
+        $('dice-face').textContent = randomItem(diceFaces);
+        if (++ticks >= 8) finishDiceRoll(face);
+      }, 75);
+      $('dice-label').textContent = '骰子滾動中…'; $('dice-result').textContent = ''; $('dice-extra').textContent = '';
+      renderDice();
+    });
+    $('dice-skip').addEventListener('click', () => { diceCurrent.skipped = true; $('dice-skip').disabled = true; renderDice(); });
+    $('adult-dice').addEventListener('close', () => {
+      clearInterval(diceTimer); diceTimer = null; diceCurrent = null;
+      $('dice-roll').disabled = false; $('dice-skip').disabled = true;
+      hideWater('dice'); renderDice();
+    });
+
+    let spinPlayers = [], spinRotation = 0, spinBusy = false, spinTimer = null, spinCurrent = null;
+    function renderSpinPlayers() {
+      renderChips($('spin-players'), spinPlayers, spinBusy, index => {
+        spinPlayers.splice(index, 1); spinCurrent = null; $('spin-skip').disabled = true;
+        hideWater('spin'); renderSpinPlayers(); renderSpin();
+      });
+      paintWheel($('spin-wheel'), spinPlayers);
+    }
+    function renderSpin() {
+      const drink = adultMode('spin') === 'drink';
+      const titles = {drink: drink ? '🍺 喝一口' : '🥤 飲料／小懲罰', assign: '👉 指定別人', safe: '🛡️ 安全過關'};
+      $('spin-legend').textContent = `可能結果：${titles.drink}｜${titles.assign}｜${titles.safe}`;
+      if (spinBusy) return;
+      if (!spinCurrent) {
+        $('spin-result').textContent = spinPlayers.length >= 2 ? '準備好就轉動轉盤！' : '先加入至少 2 位玩家';
+        $('spin-detail').textContent = '轉到誰，就看誰的結果';
+        return;
+      }
+      const {name, outcome, small, skipped} = spinCurrent;
+      $('spin-result').textContent = `${name}：${titles[outcome]}`;
+      $('spin-detail').textContent = skipped ? skippedText
+        : outcome === 'drink' ? `${name}${penaltyText('spin', small)}`
+        : outcome === 'assign' ? `${name}指定另一位玩家${penaltyText('spin', small)}（被指定的人也可以跳過）`
+        : `${name}安全過關，什麼都不用做！`;
+    }
+    adultRenderers.spin = renderSpin;
+    function setSpinBusy(busy) {
+      spinBusy = busy;
+      $('spin-start').disabled = busy; $('spin-player-name').disabled = busy; $('spin-player-form').querySelector('button').disabled = busy;
+      renderSpinPlayers();
+    }
+    $('spin-player-form').addEventListener('submit', event => {
+      event.preventDefault();
+      if (spinBusy) return;
+      const name = $('spin-player-name').value.trim();
+      if (!name) { $('spin-result').textContent = '請先輸入玩家名字！'; $('spin-player-name').focus(); return; }
+      if (spinPlayers.length >= 8) { $('spin-result').textContent = '最多加入 8 位玩家喔！'; return; }
+      if (spinPlayers.includes(name)) { $('spin-result').textContent = '這個名字已經加入囉！'; return; }
+      spinPlayers.push(name); $('spin-player-name').value = ''; spinCurrent = null; $('spin-skip').disabled = true;
+      hideWater('spin'); renderSpinPlayers(); renderSpin(); $('spin-player-name').focus();
+    });
+    $('spin-start').addEventListener('click', () => {
+      if (spinBusy) return;
+      if (spinPlayers.length < 2) { $('spin-result').textContent = '至少要加入 2 位玩家才能轉喔！'; $('spin-player-name').focus(); return; }
+      const selected = Math.floor(Math.random() * spinPlayers.length), outcome = randomItem(['drink', 'assign', 'safe']);
+      spinCurrent = null; $('spin-skip').disabled = true; hideWater('spin'); setSpinBusy(true);
+      $('spin-result').textContent = '轉盤轉動中…'; $('spin-detail').textContent = '';
+      spinRotation = nextRotation(spinRotation, selected, spinPlayers.length);
+      $('spin-wheel').style.transform = `rotate(${spinRotation}deg)`;
+      spinTimer = setTimeout(() => {
+        spinTimer = null; setSpinBusy(false);
+        spinCurrent = {name: spinPlayers[selected], outcome, small: drawQuestion(smallPenalties), skipped: false};
+        $('spin-skip').disabled = outcome === 'safe';
+        renderSpin(); remindWater('spin'); playSound('win');
+      }, 3000);
+    });
+    $('spin-skip').addEventListener('click', () => { spinCurrent.skipped = true; $('spin-skip').disabled = true; renderSpin(); });
+    $('adult-spin').addEventListener('close', () => {
+      if (spinTimer) {
+        clearTimeout(spinTimer); spinTimer = null;
+        $('spin-wheel').style.transition = 'none'; $('spin-wheel').style.transform = `rotate(${spinRotation}deg)`;
+        requestAnimationFrame(() => { $('spin-wheel').style.transition = ''; });
+        setSpinBusy(false);
+      }
+      spinCurrent = null; $('spin-skip').disabled = true; hideWater('spin'); renderSpin();
+    });
+    renderKing(); renderNever(); renderDice(); renderSpinPlayers(); renderSpin();
 
     const newYear = Date.parse('2026-12-31T16:00:00Z');
     let celebrating = false;
