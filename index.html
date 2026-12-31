@@ -100,11 +100,13 @@
     .game-input{width:100%;min-height:50px}
     .game-message{min-height:24px;margin:12px 0 0;color:var(--yellow);font-size:14px;text-align:center}
     .bomb-art{font-size:72px;line-height:1.3}
-    .bomb-exploded{animation:bomb-burst .6s ease-out}
-    #pass-bomb.bomb-ended{background:#a41426}
-    #pass-bomb.bomb-ended .display-box{background:#6b101c;border-color:#ffffff55}
-    #pass-bomb.bomb-ended .display-label{color:#fff;font-size:18px;font-weight:900}
-    #pass-bomb.bomb-ended .intro{color:#fff}
+    .bomb-ended .bomb-art{animation:bomb-burst .6s ease-out}
+    .bomb-ended{background:#a41426}
+    .bomb-ended .display-box{background:#6b101c;border-color:#ffffff55}
+    .bomb-ended .display-label{color:#fff;font-size:18px;font-weight:900}
+    .bomb-ended .intro{color:#fff}
+    #number-bomb:not(.bomb-ended) .bomb-art,.bomb-ended #number-fields,.bomb-ended #number-submit{display:none}
+    #number-fields{margin-top:16px}
     @keyframes bomb-burst{0%{transform:scale(.5) rotate(-15deg)}50%{transform:scale(1.35) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
     #fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
     #modal-fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -228,12 +230,23 @@
   <dialog id="number-bomb">
     <div class="modal-inner">
       <div class="modal-head"><div><small>GAME 05 · NUMBER BOMB</small><h2>🔢 數字炸彈</h2></div><button class="close" aria-label="關閉數字炸彈">×</button></div>
-      <p class="intro">炸彈藏在 1 到 100 之間，輪流猜一個範圍內的整數，小心別踩中！</p>
-      <div class="display-box"><div class="display-label">目前可猜範圍（包含兩端）</div><div class="word" id="number-range">1 ～ 100</div></div>
-      <form id="number-form">
-        <label class="game-field" for="number-guess">輸入你的數字</label>
-        <input class="game-input" id="number-guess" type="number" inputmode="numeric" min="1" max="100" step="1" required>
-        <p class="game-message" id="number-message" aria-live="polite">輪到誰來猜？</p>
+      <form id="number-setup" autocomplete="off">
+        <p class="intro">出題者先偷偷設定炸彈數字，確認後再把手機交給第一位玩家。</p>
+        <label class="game-field" for="number-target">炸彈數字（1 至 100 的整數）</label>
+        <input class="game-input" id="number-target" type="password" inputmode="numeric" pattern="[1-9][0-9]?|100" title="請輸入 1 至 100 的整數" required>
+        <div class="actions"><button class="btn" type="submit">確認出題，開始猜數字</button></div>
+      </form>
+      <form id="number-form" class="hidden" autocomplete="off">
+        <div class="display-box" aria-live="polite">
+          <div class="bomb-art" aria-hidden="true">💥</div>
+          <div class="display-label" id="number-label">目前可猜範圍（包含兩端）</div>
+          <div class="word" id="number-range">1 ～ 100</div>
+        </div>
+        <div id="number-fields">
+          <label class="game-field" for="number-guess">輸入你的數字</label>
+          <input class="game-input" id="number-guess" type="number" inputmode="numeric" min="1" max="100" step="1" required>
+          <p class="game-message" id="number-message" aria-live="polite">請把手機交給第一位玩家！</p>
+        </div>
         <div class="actions"><button class="btn" id="number-submit" type="submit">送出數字</button><button class="btn secondary" id="number-reset" type="button">重新開始</button></div>
       </form>
     </div>
@@ -349,22 +362,38 @@
     $('undercover-reset').addEventListener('click', resetUndercover);
     $('undercover').addEventListener('close', resetUndercover);
 
+    function explodeBomb(dialog, label) {
+      dialog.classList.add('bomb-ended');
+      label.textContent = '砰！炸彈爆炸了！';
+      playSound('bomb');
+    }
+
     let numberTarget, numberLow, numberHigh;
     function resetNumberBomb() {
-      numberTarget = Math.floor(Math.random() * 100) + 1; numberLow = 1; numberHigh = 100;
-      $('number-range').textContent = '1 ～ 100'; $('number-message').textContent = '輪到誰來猜？';
+      numberTarget = null; numberLow = 1; numberHigh = 100;
+      $('number-bomb').classList.remove('bomb-ended');
+      $('number-target').value = '';
+      $('number-setup').classList.remove('hidden'); $('number-form').classList.add('hidden');
+      $('number-label').textContent = '目前可猜範圍（包含兩端）';
+      $('number-range').textContent = '1 ～ 100'; $('number-message').textContent = '請把手機交給第一位玩家！';
       $('number-guess').value = ''; $('number-guess').min = 1; $('number-guess').max = 100;
       $('number-guess').disabled = false; $('number-submit').disabled = false;
     }
+    $('number-setup').addEventListener('submit', event => {
+      event.preventDefault();
+      numberTarget = Number($('number-target').value);
+      $('number-target').value = '';
+      $('number-setup').classList.add('hidden'); $('number-form').classList.remove('hidden');
+    });
     $('number-form').addEventListener('submit', event => {
       event.preventDefault();
       const guess = Number($('number-guess').value);
       if (!Number.isInteger(guess) || guess < numberLow || guess > numberHigh) { $('number-guess').reportValidity(); return; }
       $('number-guess').value = '';
       if (guess === numberTarget) {
-        $('number-message').textContent = `💥 踩到炸彈！答案是 ${numberTarget}！`;
+        $('number-range').textContent = `答案是 ${numberTarget}！`;
         $('number-guess').disabled = true; $('number-submit').disabled = true;
-        playSound('bomb');
+        explodeBomb($('number-bomb'), $('number-label'));
       } else {
         if (guess < numberTarget) numberLow = guess + 1; else numberHigh = guess - 1;
         $('number-range').textContent = `${numberLow} ～ ${numberHigh}`;
@@ -373,26 +402,26 @@
       }
     });
     $('number-reset').addEventListener('click', resetNumberBomb);
+    $('number-bomb').addEventListener('close', resetNumberBomb);
     resetNumberBomb();
 
     let passTimer = null;
     function resetPassBomb() {
       clearTimeout(passTimer); passTimer = null;
       $('pass-bomb').classList.remove('bomb-ended');
-      $('pass-art').textContent = '💣'; $('pass-art').classList.remove('bomb-exploded');
+      $('pass-art').textContent = '💣';
       $('pass-label').textContent = '準備好了嗎？'; $('pass-topic').textContent = '按下開始抽題';
       $('pass-start').disabled = false; $('pass-start').textContent = '開始傳炸彈';
     }
     $('pass-start').addEventListener('click', () => {
       $('pass-bomb').classList.remove('bomb-ended');
-      $('pass-art').textContent = '💣'; $('pass-art').classList.remove('bomb-exploded');
+      $('pass-art').textContent = '💣';
       $('pass-label').textContent = '輪流回答，快傳給下一位！'; $('pass-topic').textContent = drawQuestion(passTopics);
       $('pass-start').disabled = true;
       passTimer = setTimeout(() => {
-        passTimer = null; $('pass-art').textContent = '💥'; $('pass-art').classList.add('bomb-exploded');
-        $('pass-bomb').classList.add('bomb-ended');
-        $('pass-label').textContent = '砰！炸彈爆炸了！'; $('pass-start').disabled = false; $('pass-start').textContent = '再玩一次';
-        playSound('bomb');
+        passTimer = null; $('pass-art').textContent = '💥';
+        $('pass-start').disabled = false; $('pass-start').textContent = '再玩一次';
+        explodeBomb($('pass-bomb'), $('pass-label'));
       }, 15000 + Math.random() * 30000);
     });
     $('pass-bomb').addEventListener('close', resetPassBomb);
